@@ -1,0 +1,22 @@
+name: macOS Playground
+on:
+  workflow_dispatch:
+
+jobs:
+  explore-macos:
+    runs-on: macos-latest
+    steps:
+      - name: 查看系统版本
+        run: |
+          sw_vers
+          uname -a
+
+      - name: 探索 macOS 目录
+        run: |
+          ls -la /Applications
+          ls -la ~/Library
+
+      - name: 查看预装软件
+        run: |
+          brew --version
+          brew list
